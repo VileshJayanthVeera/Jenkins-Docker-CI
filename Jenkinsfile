@@ -67,19 +67,31 @@ pipeline {
             }
         }
 
+        // stage('3. Build & Tag Docker Image') {
+        //     steps {
+        //         bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
+        //     }
+        // }
         stage('3. Build & Tag Docker Image') {
-            steps {
-                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
-            }
-        }
-
-        stage('4. Push Image to Registry') {
-            steps {
-                bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-                bat "docker push ${REGISTRY}/${IMAGE_NAME}:latest"
-            }
-        }
+    steps {
+        bat '"%DOCKER%" --version'
+        bat '"%DOCKER%" build -t localhost:5000/abh-app:%BUILD_NUMBER% -t localhost:5000/abh-app:latest .'
     }
+}
+
+    //     stage('4. Push Image to Registry') {
+    //         steps {
+    //             bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
+    //             bat "docker push ${REGISTRY}/${IMAGE_NAME}:latest"
+    //         }
+    //     }
+    // }
+        stage('4. Push Image to Registry') {
+    steps {
+        bat '"%DOCKER%" push localhost:5000/abh-app:%BUILD_NUMBER%'
+        bat '"%DOCKER%" push localhost:5000/abh-app:latest'
+    }
+}
 
     post {
         success {
