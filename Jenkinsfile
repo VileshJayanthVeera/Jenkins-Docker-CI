@@ -43,10 +43,15 @@
 pipeline {
     agent any
 
+    // environment {
+    //     REGISTRY = "localhost:5000"
+    //     IMAGE_NAME = "abh-app"
+    // }
     environment {
-        REGISTRY = "localhost:5000"
-        IMAGE_NAME = "abh-app"
-    }
+    REGISTRY = "localhost:5000"
+    IMAGE_NAME = "abh-app"
+    DOCKER = "C:\\Users\\Vilesh\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe"
+}
 
     stages {
 
